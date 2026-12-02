@@ -1,0 +1,148 @@
+{
+  "dataset_name": "MatchMind AI Curated Evaluation Suite v1.0",
+  "k": 5,
+  "retrieval_cases": [
+    {
+      "case_id": "RET-01",
+      "description": "Semantic concept query without exact title keywords (RAG/tool-calling assistant)",
+      "query": "Build conversational assistants that call backend APIs, retrieve documents by meaning, and validate JSON schemas",
+      "relevance_grades": {
+        "SAMPLE-001": 3,
+        "SAMPLE-009": 3,
+        "SAMPLE-021": 2,
+        "SAMPLE-003": 2,
+        "SAMPLE-016": 2,
+        "SAMPLE-006": 1
+      }
+    },
+    {
+      "case_id": "RET-02",
+      "description": "Backend Python API and relational database persistence",
+      "query": "Design REST microservices in Python with ORM relational tables and automated unit tests",
+      "relevance_grades": {
+        "SAMPLE-002": 3,
+        "SAMPLE-006": 2,
+        "SAMPLE-004": 2,
+        "SAMPLE-010": 2,
+        "SAMPLE-021": 1
+      }
+    },
+    {
+      "case_id": "RET-03",
+      "description": "Dense text embeddings and nearest-neighbor retrieval research",
+      "query": "Train transformer text encoders for dense similarity search and measure ranking quality",
+      "relevance_grades": {
+        "SAMPLE-003": 3,
+        "SAMPLE-011": 3,
+        "SAMPLE-024": 2,
+        "SAMPLE-001": 1
+      }
+    },
+    {
+      "case_id": "RET-04",
+      "description": "Modern React UI and accessible design systems",
+      "query": "Create responsive web user interfaces with reusable React components and keyboard navigation",
+      "relevance_grades": {
+        "SAMPLE-005": 3,
+        "SAMPLE-023": 3,
+        "SAMPLE-004": 2,
+        "SAMPLE-012": 2
+      }
+    },
+    {
+      "case_id": "RET-05",
+      "description": "Quality assurance for generative AI and hallucination prevention",
+      "query": "Evaluate AI accuracy using golden test sets, schema verification, and fabrication detection",
+      "relevance_grades": {
+        "SAMPLE-016": 3,
+        "SAMPLE-001": 2,
+        "SAMPLE-011": 2,
+        "SAMPLE-013": 1
+      }
+    },
+    {
+      "case_id": "RET-06",
+      "description": "Cloud container orchestration and reliability engineering",
+      "query": "Automate Kubernetes deployments, infrastructure as code, monitoring alerts, and CI/CD rollbacks",
+      "relevance_grades": {
+        "SAMPLE-008": 3,
+        "SAMPLE-019": 3,
+        "SAMPLE-024": 2
+      }
+    }
+  ],
+  "structured_validation_cases": [
+    {
+      "case_id": "STRUCT-01",
+      "schema": "StructuredSearchFilter",
+      "expect_valid": true,
+      "payload": {
+        "query": "Python backend engineer",
+        "location": "Remote",
+        "experience_level": "Entry-Level",
+        "needs_clarification": false,
+        "clarifying_question": null
+      }
+    },
+    {
+      "case_id": "STRUCT-02",
+      "schema": "ExtractedResumeProfile",
+      "expect_valid": true,
+      "payload": {
+        "full_name": "Aarav Sharma",
+        "email": "aarav@example.com",
+        "summary": "Computer science graduate focused on Python APIs and NLP retrieval.",
+        "skills": ["FastAPI", "FAISS", "SQL"],
+        "programming_languages": ["Python", "JavaScript"],
+        "education": ["B.Tech Computer Science, 2026"],
+        "experience": ["Software Engineering Intern"],
+        "projects": ["Semantic Job Matcher"],
+        "preferred_roles": ["AI Engineer", "Backend Engineer"],
+        "location_preferences": ["Remote", "Bengaluru"],
+        "years_of_experience": 0.5,
+        "experience_level": "Entry-Level"
+      }
+    },
+    {
+      "case_id": "STRUCT-03",
+      "schema": "ExtractedResumeProfile",
+      "expect_valid": false,
+      "payload": {
+        "full_name": "Invalid Years Candidate",
+        "years_of_experience": -4.0
+      }
+    },
+    {
+      "case_id": "STRUCT-04",
+      "schema": "StructuredSearchFilter",
+      "expect_valid": false,
+      "payload": {
+        "query": 12345,
+        "needs_clarification": "not_a_boolean"
+      }
+    }
+  ],
+  "hallucination_guard_cases": [
+    {
+      "case_id": "HALLUC-01",
+      "description": "Grounded response citing only job IDs observed in tool output",
+      "observed_job_ids": ["SAMPLE-001", "SAMPLE-009"],
+      "response_text": "Based on your Python and FastAPI skills, consider SAMPLE-001 and SAMPLE-009.",
+      "expect_hallucination_detected": false
+    },
+    {
+      "case_id": "HALLUC-02",
+      "description": "Response inventing an unobserved job ID (SAMPLE-999)",
+      "observed_job_ids": ["SAMPLE-001", "SAMPLE-009"],
+      "response_text": "You should apply to SAMPLE-001 and also SAMPLE-999 at Acme Corp.",
+      "expect_hallucination_detected": true
+    },
+    {
+      "case_id": "HALLUC-03",
+      "description": "Response inventing an external ungrounded ID (JOB-FAKE42)",
+      "observed_job_ids": ["SAMPLE-002"],
+      "response_text": "Top match: JOB-FAKE42 and SAMPLE-002.",
+      "expect_hallucination_detected": true
+    }
+  ]
+}
